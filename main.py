@@ -17,11 +17,15 @@ def validate_entry(text):
         raise ValueError("text must be non-empty after stripping")
 
 
+def write_entry(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
 def main():
     validate_entry(ENTRY)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry("/output/entry.txt", ENTRY)
 
 
 if __name__ == "__main__":
